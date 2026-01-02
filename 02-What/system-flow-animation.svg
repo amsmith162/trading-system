@@ -1,0 +1,286 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        /* General Styles */
+        .window { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; }
+        .header { font-size: 18px; font-weight: bold; }
+        .status-healthy { fill: #28a745; }
+        .status-blocked { fill: #dc3545; }
+        .text-healthy { fill: #28a745; font-weight: bold; }
+        .text-blocked { fill: #dc3545; font-weight: bold; }
+        .label { font-size: 14px; font-weight: 500; }
+        .value { font-size: 14px; fill: #333; }
+        .button { fill: #007bff; color: white; }
+        .button-text { fill: white; font-size: 14px; font-weight: bold; text-anchor: middle; }
+        .button-disabled { fill: #cccccc; }
+        .warning-box { fill: #fff3cd; stroke: #ffeeba; }
+        .warning-text { fill: #856404; font-size: 14px; }
+        .table-header { font-size: 14px; font-weight: bold; }
+        .table-row { font-size: 13px; }
+        .stale-data { fill: #ffebee; }
+
+        /* Animation Keyframes */
+        @keyframes flowAnimation {
+            0%, 100% { opacity: 1; } /* Start with Trade Capture Healthy */
+            15% { opacity: 1; } /* Hold before pricing */
+            16%, 24% { opacity: 1; } /* Priced */
+            25%, 40% { opacity: 0; } /* Fade out to show blotter */
+            41%, 55% { opacity: 0; } /* Hold blotter healthy */
+            56%, 70% { opacity: 0; } /* Hold blotter blocked */
+            71%, 85% { opacity: 0; } /* Hold trade capture blocked */
+            86%, 99% { opacity: 1; } /* Fade back to healthy */
+        }
+        
+        @keyframes priceAppear {
+            0%, 15% { opacity: 0; }
+            16%, 100% { opacity: 1; }
+        }
+
+        @keyframes blotterHealthy {
+            0%, 25% { opacity: 0; }
+            26%, 55% { opacity: 1; }
+            56%, 100% { opacity: 0; }
+        }
+        
+        @keyframes blotterBlocked {
+            0%, 56% { opacity: 0; }
+            57%, 70% { opacity: 1; }
+            71%, 100% { opacity: 0; }
+        }
+
+        @keyframes captureBlocked {
+            0%, 71% { opacity: 0; }
+            72%, 85% { opacity: 1; }
+            86%, 100% { opacity: 0; }
+        }
+        
+        /* Apply Animations */
+        #trade-capture-healthy { animation: flowAnimation 25s infinite; }
+        #price-value { animation: priceAppear 25s infinite; }
+        #blotter-healthy { animation: blotterHealthy 25s infinite; }
+        #blotter-blocked { animation: blotterBlocked 25s infinite; }
+        #trade-capture-blocked { animation: captureBlocked 25s infinite; }
+
+    </style>
+
+    <rect x="1" y="1" width="798" height="598" fill="#f9f9f9" stroke="#ccc" stroke-width="1"/>
+
+    <!-- === SCENE 1: Trade Capture Healthy === -->
+    <g id="trade-capture-healthy" class="window">
+        <rect x="10" y="10" width="780" height="580" fill="white" stroke="#ddd" rx="5"/>
+        <text x="30" y="40" class="header">OTC Derivative Booking &amp; Risk System</text>
+        <circle cx="740" cy="35" r="8" class="status-healthy"/>
+        <text x="755" y="40" class="text-healthy">Healthy</text>
+        <line x1="10" y1="60" x2="790" y2="60" stroke="#eee"/>
+        
+        <text x="30" y="90" font-size="16px" font-weight="bold">New Interest Rate Swap</text>
+        <text x="30" y="130" class="label">Notional:</text>
+        <rect x="120" y="115" width="120" height="25" fill="#fff" stroke="#ccc" rx="3"/>
+        <text x="125" y="132" class="value">10,000,000</text>
+        
+        <text x="260" y="130" class="label">Currency:</text>
+        <rect x="340" y="115" width="60" height="25" fill="#fff" stroke="#ccc" rx="3"/>
+        <text x="345" y="132" class="value">USD</text>
+
+        <text x="30" y="170" class="label">Term:</text>
+        <rect x="120" y="155" width="60" height="25" fill="#fff" stroke="#ccc" rx="3"/>
+        <text x="125" y="172" class="value">10Y</text>
+
+        <text x="30" y="230" class="label" font-weight="bold">Calculated Price:</text>
+        <text x="30" y="260" class="label">Par Rate:</text>
+        <text id="price-value" x="120" y="260" class="value" font-weight="bold" fill="#007bff">3.125%</text>
+
+        <rect x="30" y="300" width="100" height="40" class="button" rx="5"/>
+        <text x="80" y="325" class="button-text">Price</text>
+        
+        <rect x="140" y="300" width="120" height="40" class="button" rx="5"/>
+        <text x="200" y="325" class="button-text">Book Trade</text>
+        
+        <text x="450" y="550" fill="#aaa" font-size="12px">Step 1: Price a new trade.</text>
+    </g>
+
+    <!-- === SCENE 2: Trade Blotter Healthy === -->
+    <g id="blotter-healthy" class="window">
+        <rect x="10" y="10" width="780" height="580" fill="white" stroke="#ddd" rx="5"/>
+        <text x="30" y="40" class="header">OTC Derivative Booking &amp; Risk System</text>
+        <circle cx="740" cy="35" r="8" class="status-healthy"/>
+        <text x="755" y="40" class="text-healthy">Healthy</text>
+        <line x1="10" y1="60" x2="790" y2="60" stroke="#eee"/>
+        <text x="30" y="90" font-size="16px" font-weight="bold">My Trades</text>
+        <!-- Table -->
+        <text x="30" y="130" class="table-header">Trade ID</text>
+        <text x="120" y="130" class="table-header">Notional</text>
+        <text x="240" y="130" class="table-header">NPV</text>
+        <text x="340" y="130" class="table-header">Delta (DV01)</text>
+        <text x="480" y="130" class="table-header">Status</text>
+        <line x1="30" y1="145" x2="770" y2="145" stroke="#ccc"/>
+        <!-- Row 1 -->
+        <text x="30" y="165" class="table-row">1001</text>
+        <text x="120" y="165" class="table-row">10,000,000 USD</text>
+        <text x="240" y="165" class="table-row" fill="green">+$15,000</text>
+        <text x="340" y="165" class="table-row">$9,870</text>
+        <text x="480" y="165" class="table-row">Published</text>
+        <!-- Row 2 -->
+        <text x="30" y="185" class="table-row">1002</text>
+        <text x="120" y="185" class="table-row">5,000,000 EUR</text>
+        <text x="240" y="185" class="table-row" fill="red">-$5,200</text>
+        <text x="340" y="185" class="table-row">€4,500</text>
+        <text x="480" y="185" class="table-row">Published</text>
+        <text x="450" y="550" fill="#aaa" font-size="12px">Step 2: Trade is booked and appears on the blotter.</text>
+    </g>
+
+    <!-- === SCENE 3: Trade Blotter Blocked === -->
+    <g id="blotter-blocked" class="window">
+        <rect x="10" y="10" width="780" height="580" fill="white" stroke="#ddd" rx="5"/>
+        <text x="30" y="40" class="header">OTC Derivative Booking &amp; Risk System</text>
+        <circle cx="740" cy="35" r="8" class="status-blocked"/>
+        <text x="755" y="40" class="text-blocked">Blocked</text>
+        <line x1="10" y1="60" x2="790" y2="60" stroke="#eee"/>
+        <rect x="30" y="75" width="740" height="30" class="warning-box" rx="3"/>
+        <text x="40" y="95" class="warning-text">⚠️ Warning: EOD market data is stale. Values shown are from the previous day.</text>
+        <!-- Table -->
+        <text x="30" y="130" class="table-header">Trade ID</text>
+        <text x="120" y="130" class="table-header">Notional</text>
+        <text x="240" y="130" class="table-header">NPV</text>
+        <text x="340" y="130" class="table-header">Delta (DV01)</text>
+        <text x="480" y="130" class="table-header">Status</text>
+        <line x1="30" y1="145" x2="770" y2="145" stroke="#ccc"/>
+        <!-- Row 1 -->
+        <rect x="235" y="150" width="190" height="20" class="stale-data"/>
+        <text x="30" y="165" class="table-row">1001</text>
+        <text x="120" y="165" class="table-row">10,000,000 USD</text>
+        <text x="240" y="165" class="table-row" fill="green">+$14,500</text>
+        <text x="340" y="165" class="table-row">$9,850</text>
+        <text x="480" y="165" class="table-row">Published</text>
+        <!-- Row 2 -->
+        <rect x="235" y="170" width="190" height="20" class="stale-data"/>
+        <text x="30" y="185" class="table-row">1002</text>
+        <text x="120" y="185" class="table-row">5,000,000 EUR</text>
+        <text x="240" y="185" class="table-row" fill="red">-$5,800</text>
+        <text x="340" y="185" class="table-row">€4,450</text>
+        <text x="480" y="185" class="table-row">Published</text>
+        <text x="450" y="550" fill="#aaa" font-size="12px">Step 3: System becomes Blocked; data is stale.</text>
+    </g>
+
+    <!-- === SCENE 4: Trade Capture Blocked === -->
+    <g id="trade-capture-blocked" class="window">
+        <!-- ... existing content ... -->
+        <rect x="10" y="10" width="780" height="580" fill="white" stroke="#ddd" rx="5"/>
+        <text x="30" y="40" class="header">OTC Derivative Booking &amp; Risk System</text>
+        <circle cx="740" cy="35" r="8" class="status-blocked"/>
+        <text x="755" y="40" class="text-blocked">Blocked</text>
+        <line x1="10" y1="60" x2="790" y2="60" stroke="#eee"/>
+        <rect x="30" y="75" width="740" height="30" class="warning-box" rx="3"/>
+        <text x="40" y="95" class="warning-text">⚠️ Warning: System is blocked. Pricing is disabled.</text>
+        
+        <text x="30" y="140" class="label">Notional:</text>
+        <rect x="120" y="125" width="120" height="25" fill="#eee" stroke="#ccc" rx="3"/>
+        <text x="125" y="142" class="value">10,000,000</text>
+
+        <text x="30" y="230" class="label" font-weight="bold">Calculated Price:</text>
+        <text x="30" y="260" class="label">Par Rate:</text>
+        <text x="120" y="260" class="value" font-weight="bold">---</text>
+
+        <rect x="30" y="300" width="100" height="40" class="button-disabled" rx="5"/>
+        <text x="80" y="325" class="button-text">Price</text>
+        
+        <rect x="140" y="300" width="120" height="40" class="button-disabled" rx="5"/>
+        <text x="200" y="325" class="button-text">Book Trade</text>
+        
+        <text x="450" y="550" fill="#aaa" font-size="12px">Step 4: Navigate to booking screen; it's disabled.</text>
+    </g>
+
+    <!-- === SCENE 5: Support Dashboard === -->
+    <g id="support-dashboard" class="window" opacity="0">
+        <rect x="10" y="10" width="780" height="580" fill="white" stroke="#ddd" rx="5"/>
+        <text x="30" y="40" class="header">System Support Dashboard</text>
+        <text x="700" y="40" fill="blue" font-weight="bold">🛡️ Admin</text>
+        <line x1="10" y1="60" x2="790" y2="60" stroke="#eee"/>
+        
+        <text x="30" y="90" font-size="16px" font-weight="bold">Background Job Status</text>
+        <!-- Table Header -->
+        <rect x="30" y="110" width="740" height="30" fill="#f0f0f0"/>
+        <text x="40" y="130" class="table-header">Job Name</text>
+        <text x="200" y="130" class="table-header">Status</text>
+        <text x="350" y="130" class="table-header">Last Run</text>
+        
+        <!-- Row 1 -->
+        <text x="40" y="160" class="table-row">MDX Data Fetch</text>
+        <text x="200" y="160" class="table-row" fill="green" font-weight="bold">Success</text>
+        <text x="350" y="160" class="table-row">18:30:00</text>
+        
+        <!-- Row 2 -->
+        <text x="40" y="190" class="table-row" font-weight="bold">Cache Refresh</text>
+        <text x="200" y="190" class="table-row" fill="red" font-weight="bold">Failed</text>
+        <text x="350" y="190" class="table-row">18:30:05</text>
+        
+        <!-- Actions -->
+        <rect x="30" y="230" width="740" height="100" fill="#fafafa" stroke="#ddd" rx="5"/>
+        <text x="50" y="260" font-weight="bold">Actions</text>
+        <text x="50" y="280" font-size="12px">Use strictly for recovery of Red State.</text>
+        
+        <rect x="50" y="290" width="220" height="30" fill="#d9534f" rx="3"/>
+        <text x="160" y="310" fill="white" text-anchor="middle" font-weight="bold" font-size="13px">⚡ Re-trigger Cache Refresh</text>
+
+        <!-- Mouse Cursor Animation -->
+        <g id="cursor" opacity="0">
+            <polygon points="0,0 0,15 10,10" fill="black" transform="translate(180, 320)"/>
+        </g>
+        
+        <text x="450" y="550" fill="#aaa" font-size="12px">Step 5: Support team re-triggers the job.</text>
+    </g>
+
+    <style>
+        /* Updated Animation Keyframes for 5 Scenes */
+        /* Total cycle: 30s */
+        /* 1. Capture Healthy: 0-20% (0-6s) */
+        /* 2. Blotter Healthy: 21-40% (6.3-12s) */
+        /* 3. Blotter Blocked: 41-60% (12.3-18s) */
+        /* 4. Capture Blocked: 61-80% (18.3-24s) */
+        /* 5. Support Dash:    81-100% (24.3-30s) */
+
+        @keyframes flowAnimation {
+            0%, 20% { opacity: 1; }
+            21%, 100% { opacity: 0; }
+        }
+        @keyframes blotterHealthy {
+            0%, 20% { opacity: 0; }
+            21%, 40% { opacity: 1; }
+            41%, 100% { opacity: 0; }
+        }
+        @keyframes blotterBlocked {
+            0%, 40% { opacity: 0; }
+            41%, 60% { opacity: 1; }
+            61%, 100% { opacity: 0; }
+        }
+        @keyframes captureBlocked {
+            0%, 60% { opacity: 0; }
+            61%, 80% { opacity: 1; }
+            81%, 100% { opacity: 0; }
+        }
+        @keyframes supportDash {
+            0%, 80% { opacity: 0; }
+            81%, 95% { opacity: 1; } /* Stay visible */
+            96%, 100% { opacity: 0; } /* Fade out to loop */
+        }
+        @keyframes cursorMove {
+            0%, 85% { opacity: 0; transform: translate(250px, 350px); } /* Wait */
+            88% { opacity: 1; transform: translate(160px, 305px); } /* Move to button */
+            90% { transform: scale(0.9) translate(160px, 305px); } /* Click */
+            92% { transform: scale(1) translate(160px, 305px); } /* Release */
+            100% { opacity: 0; }
+        }
+
+        #trade-capture-healthy { animation: flowAnimation 30s infinite; }
+        #blotter-healthy { animation: blotterHealthy 30s infinite; }
+        #blotter-blocked { animation: blotterBlocked 30s infinite; }
+        #trade-capture-blocked { animation: captureBlocked 30s infinite; }
+        #support-dashboard { animation: supportDash 30s infinite; }
+        #cursor { animation: cursorMove 30s infinite; }
+        
+        #price-value { animation: priceAppear 30s infinite; }
+        @keyframes priceAppear {
+            0%, 10% { opacity: 0; } 
+            11%, 100% { opacity: 1; }
+        }
+    </style>
+</svg>

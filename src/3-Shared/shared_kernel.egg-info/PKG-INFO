@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: shared_kernel
+Version: 0.1.0
+Summary: Shared Kernel for Trading System
+Author-email: Vibe Coding <author@example.com>
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: pydantic>=2.0
+Requires-Dist: sqlalchemy>=2.0

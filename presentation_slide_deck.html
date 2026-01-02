@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <title>OTC Derivative Booking & Risk Calculation System</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/monokai.css">
+    
+    <style>
+        :root {
+            --r-background-color: #0a0a0a;
+            --r-main-font: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --r-heading-font: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --r-main-color: #ffffff;
+            --r-heading-color: #ffffff;
+            --r-link-color: #00d4ff;
+            --r-link-color-hover: #00a8cc;
+            --r-selection-background-color: rgba(0, 212, 255, 0.3);
+            --r-selection-color: #ffffff;
+            --r-heading1-size: 3.3em;
+            --r-heading2-size: 2.4em;
+            --r-heading3-size: 1.95em;
+            --r-heading4-size: 1.65em;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        .reveal {
+            font-family: var(--r-main-font);
+            font-weight: 400;
+            color: var(--r-main-color);
+            font-size: 1.5em;
+        }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+            font-family: var(--r-heading-font);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            text-transform: none;
+            text-shadow: none;
+            word-wrap: break-word;
+        }
+
+        .reveal h1 {
+            font-size: var(--r-heading1-size);
+            margin-bottom: 0.5em;
+        }
+
+        .reveal h2 {
+            font-size: var(--r-heading2-size);
+            margin-bottom: 0.4em;
+            color: #00d4ff;
+        }
+
+        .reveal h3 {
+            font-size: var(--r-heading3-size);
+            margin-bottom: 0.3em;
+            color: #a0a0a0;
+        }
+
+        /* Title slide styling */
+        .title-slide {
+            text-align: center !important;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 2em;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .title-slide h1 {
+            font-size: 4.2em;
+            margin-bottom: 0.3em;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.95em;
+            color: #a0a0a0;
+            margin-bottom: 1em;
+            font-weight: 300;
+        }
+
+        .title-slide .instructor {
+            font-size: 1.5em;
+            color: #cccccc;
+            margin-top: 1.5em;
+        }
+
+        /* Logo styling */
+        .logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00d4ff, #ff007f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 8px 16px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Build reveal animation classes */
+        .fragment {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .fragment.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .fragment.fade-in-then-out.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .fragment.fade-in-then-out.current-fragment {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .fragment.fade-out {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .fragment.fade-out.visible {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Backwards build specific styling */
+        .backwards-build .step {
+            padding: 0.8em 1.2em;
+            margin: 0.5em 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #00d4ff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .backwards-build .step.highlight {
+            background: rgba(0, 212, 255, 0.1);
+            border-left-color: #00d4ff;
+            box-shadow: 0 4px 8px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Code styling */
+        .reveal pre {
+            display: block;
+            position: relative;
+            width: 100%;
+            margin: 1em auto;
+            text-align: left;
+            font-size: 0.55em;
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            line-height: 1.4em;
+            word-wrap: break-word;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            background: #1e1e1e;
+            border: 1px solid #333;
+        }
+
+        .reveal code {
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            color: #00d4ff;
+        }
+
+        /* Lists */
+        .reveal ul {
+            margin-left: 1em;
+        }
+
+        .reveal li {
+            margin-bottom: 0.5em;
+            line-height: 1.5;
+        }
+
+        .reveal li::marker {
+            color: #00d4ff;
+        }
+
+        /* Emphasis and highlights */
+        .highlight {
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .emphasis {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 0, 127, 0.2));
+            padding: 0.2em 0.5em;
+            border-radius: 6px;
+            border-left: 3px solid #00d4ff;
+        }
+
+        /* Two column layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2em;
+            align-items: start;
+        }
+
+        /* Diagram containers */
+        .diagram {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5em;
+            border-radius: 12px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        /* Progress indicators */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1em 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+            transition: width 0.3s ease;
+        }
+
+        /* Footer */
+        .slide-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        /* Navigation hints */
+        .nav-hint {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.7em;
+            color: #666;
+            opacity: 0.7;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .reveal h1 { font-size: 2.4em; }
+            .reveal h2 { font-size: 1.8em; }
+            .reveal { font-size: 1.2em; }
+            .two-columns { grid-template-columns: 1fr; }
+            .logo { width: 60px; height: 60px; font-size: 1.2em; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Title Slide -->
+            <section class="title-slide">
+                <div class="logo">AI</div>
+                <h1>OTC Derivative Booking & Risk Calculation System</h1>
+                <p class="subtitle">High-Level Specification & Customer Perspective (MVP)</p>
+                <div class="instructor">
+                    <p>Presented: 2025-11-19</p>
+                </div>
+            </section>
+
+            <!-- MVP Scope & Objectives -->
+            <section>
+                <h2>MVP Scope & Objectives</h2>
+                <ul>
+                    <li><h3>Product Focus:</h3> Vanilla Interest Rate Swaps (IRS) only.</li>
+                    <li><h3>Primary Goal:</h3> Unified platform for traders to price, book, and view Vanilla IRS trades.</li>
+                    <li><h3>Valuation Model:</h3> End-of-Day (EOD) yield curves (no intra-day pricing for MVP).</li>
+                    <li><h3>Core Metrics:</h3> Net Present Value (NPV) and Delta (DV01/PV01).</li>
+                </ul>
+            </section>
+
+            <!-- System Architecture Overview -->
+            <section>
+                <h2>System Architecture Overview</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3>Key Components</h3>
+                        <ul>
+                            <li>Trade Capture UI (Web-based)</li>
+                            <li>Trade Booking Service (Microservice)</li>
+                            <li>Valuation Service (C# wrapper for C++ CAF DLL)</li>
+                            <li>Primary Database (SQL Server/Postgres)</li>
+                            <li>In-Memory Cache (Redis)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>External Systems</h3>
+                        <ul>
+                            <li>MDX (Market Data System - REST API)</li>
+                            <li>Kafka (Message broker for downstream consumption)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core User Workflows: Pricing & Booking -->
+            <section>
+                <h2>Core User Workflows</h2>
+                <h3>Workflow 1: Pricing & Booking a New Swap</h3>
+                <ol>
+                    <li>Trader enters trade attributes.</li>
+                    <li>Trader requests a price.</li>
+                    <li>UI calls Valuation Service -> Redis -> CAF DLL -> Par Rate calculated.</li>
+                    <li>Price displayed to trader (target: 1-2 seconds).</li>
+                    <li>Trader accepts rate & clicks "Book."</li>
+                    <li>Trade Booking Service saves to DB ("Un-published"), publishes to Kafka, then updates DB to "Published."</li>
+                </ol>
+            </section>
+
+            <!-- Core User Workflows: Viewing Existing Trades -->
+            <section>
+                <h2>Core User Workflows</h2>
+                <h3>Workflow 2: Viewing Existing Trades</h3>
+                <ol>
+                    <li>Trader navigates to trade list (blotter).</li>
+                    <li>System displays trades with NPV and Delta.</li>
+                    <li>Values calculated by Valuation Service using Redis Cache.</li>
+                </ol>
+            </section>
+
+            <!-- System States & Failure Handling -->
+            <section>
+                <h2>System States & Failure Handling</h2>
+                <ul>
+                    <li><h3>Green State (Healthy):</h3> Latest EOD curves loaded. System fully operational. UI auto-refreshes.</li>
+                    <li><h3>Red State (Blocked):</h3> Nightly data process failed. Pricing & booking **disabled**. Viewing existing trades allowed with last-known (stale) data and clear warnings.</li>
+                </ul>
+            </section>
+
+            <!-- Technical & Architectural Constraints -->
+            <section>
+                <h2>Technical & Architectural Constraints</h2>
+                <ul>
+                    <li><h3>Valuation Service Host:</h3> C# microservice in Windows container (due to C++ DLL).</li>
+                    <li><h3>Performance:</h3> End-to-end pricing < 2 seconds.</li>
+                    <li><h3>Monitoring:</h3> Dedicated Support Dashboard (MDX fetch, cache refresh, trade publishing status).</li>
+                    <li><h3>Manual Intervention:</h3> Support can re-trigger cache refresh.</li>
+                </ul>
+            </section>
+
+            <!-- Customer (Trader) Perspective: Executive Summary -->
+            <section>
+                <h2>Customer Perspective</h2>
+                <h3>Executive Summary: Trader's Core Concerns</h3>
+                <ul>
+                    <li>System's **reliability, speed, and accuracy** are paramount.</li>
+                    <li>Downtime, slowdown, or incorrect data = missed opportunities & financial losses.</li>
+                    <li>Need a tool that is an asset, not a liability.</li>
+                </ul>
+            </section>
+
+            <!-- Customer (Trader) Perspective: Reliability & Availability -->
+            <section>
+                <h2>Customer Perspective</h2>
+                <h3>System Reliability & Availability Questions</h3>
+                <ul>
+                    <li>What is the promised uptime during trading hours? Any planned downtime?</li>
+                    <li>If "Red State," what *exactly* does that mean for me? How long down? Can I view/export data?</li>
+                    <li>What is the backup plan for full system downtime (manual process, alternative system)?</li>
+                </ul>
+            </section>
+
+            <!-- Customer (Trader) Perspective: Performance & Responsiveness -->
+            <section>
+                <h2>Customer Perspective</h2>
+                <h3>Performance & Responsiveness Questions</h3>
+                <ul>
+                    <li>Will 1-2 second pricing hold under heavy market load? How guaranteed?</li>
+                    <li>How quickly is trade confirmed/reflected after "Book"?</li>
+                    <li>How frequently does blotter refresh with updated NPV/Delta (real-time vs. delayed)?</li>
+                </ul>
+            </section>
+
+            <!-- Customer (Trader) Perspective: Data Accuracy & Integrity -->
+            <section>
+                <h2>Customer Perspective</h2>
+                <h3>Data Accuracy & Integrity Questions</h3>
+                <ul>
+                    <li>How can I be absolutely sure the price received is correct? Internal checks for stale data?</li>
+                    <li>Are NPV and Delta values reliable? Assurances on calculation accuracy?</li>
+                    <li>How can I audit historical data or trace inputs for specific calculations?</li>
+                </ul>
+            </section>
+
+            <!-- Customer (Trader) Perspective: User Experience & Workflow Efficiency -->
+            <section>
+                <h2>Customer Perspective</h2>
+                <h3>User Experience & Workflow Efficiency Questions</h3>
+                <ul>
+                    <li>Is trade capture UI intuitive and fast (minimal clicks/delays)?</li>
+                    <li>Clear and actionable error feedback?</li>
+                    <li>Can I easily find, filter, and review existing trades (critical info accessible)?</li>
+                </ul>
+            </section>
+
+            <!-- Customer (Trader) Perspective: Support & Communication -->
+            <section>
+                <h2>Customer Perspective</h2>
+                <h3>Support & Communication Questions</h3>
+                <ul>
+                    <li>Who to contact for pricing/booking/data issues? Expected response time?</li>
+                    <li>How will I be informed of outages/slowdowns/data issues (clear, timely)?</li>
+                    <li>Clear escalation path for unresolved issues?</li>
+                </ul>
+            </section>
+
+            <!-- Customer (Trader) Perspective: Future Enhancements -->
+            <section>
+                <h2>Customer Perspective</h2>
+                <h3>Future Enhancements & Scope Questions</h3>
+                <ul>
+                    <li>Roadmap for other derivative products?</li>
+                    <li>Plans for intra-day pricing, scenario analysis, other tool integrations?</li>
+                </ul>
+            </section>
+
+            <!-- Conclusion Slide -->
+            <section>
+                <h2>Conclusion: Building Trust</h2>
+                <h3>A Trader's Bottom Line</h3>
+                <p>Implicit trust in system performance, reliability, and data accuracy is paramount.</p>
+                <p>Clear, verifiable answers, not just promises, are essential for successful trading.</p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/math/math.js"></script>
+
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: false,
+            touch: true,
+            loop: false,
+            rtl: false,
+            navigationMode: 'default',
+            shuffle: false,
+            fragments: true,
+            fragmentInURL: true,
+            embedded: false,
+            help: true,
+            pause: true,
+            showNotes: false,
+            autoPlayMedia: null,
+            preloadIframes: null,
+            autoAnimate: true,
+            autoAnimateMatcher: null,
+            autoAnimateEasing: 'ease',
+            autoAnimateDuration: 1.0,
+            autoAnimateUnmatched: true,
+            autoSlide: 0,
+            autoSlideStoppable: true,
+            autoSlideMethod: null,
+            defaultTiming: null,
+            mouseWheel: false,
+            rollingLinks: false,
+            hideInactiveCursor: true,
+            hideCursorTime: 5000,
+            previewLinks: false,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            parallaxBackgroundImage: '',
+            parallaxBackgroundSize: '',
+            parallaxBackgroundRepeat: '',
+            parallaxBackgroundPosition: '',
+            parallaxBackgroundHorizontal: null,
+            parallaxBackgroundVertical: null,
+            viewDistance: 3,
+            mobileViewDistance: 2,
+            display: 'block',
+            hideAddressBar: true,
+            disableLayout: false,
+
+            plugins: [RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX]
+        });
+
+        // Add custom keyboard shortcuts
+        Reveal.addKeyBinding({keyCode: 190, key: '.', description: 'Toggle black screen'}, () => {
+            Reveal.togglePause();
+        });
+
+        // Enhanced fragment management for backwards build
+        Reveal.on('fragmentshown', event => {
+            if (event.fragment.closest('.backwards-build')) {
+                event.fragment.classList.add('highlight');
+                setTimeout(() => {
+                    event.fragment.classList.remove('highlight');
+                }, 1000);
+            }
+        });
+
+        // Auto-advance for demo mode (optional)
+        let autoAdvance = false;
+        Reveal.addKeyBinding({keyCode: 65, key: 'A', description: 'Toggle auto-advance'}, () => {
+            autoAdvance = !autoAdvance;
+            if (autoAdvance) {
+                autoAdvanceSlides();
+            }
+        });
+
+        function autoAdvanceSlides() {
+            if (!autoAdvance) return;
+            
+            setTimeout(() => {
+                if (Reveal.availableRoutes().down || Reveal.availableRoutes().right) {
+                    Reveal.next();
+                    autoAdvanceSlides();
+                } else {
+                    autoAdvance = false;
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

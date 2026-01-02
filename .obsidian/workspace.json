@@ -1,0 +1,227 @@
+{
+  "main": {
+    "id": "1f05778557390e76",
+    "type": "split",
+    "children": [
+      {
+        "id": "04e4ee389837dc95",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "51816cc20dff50b7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03-How/implementation_plan.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "implementation_plan"
+            }
+          },
+          {
+            "id": "72492f8dbbc62766",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.10.6"
+              },
+              "icon": "lucide-book-up",
+              "title": "Release Notes 1.10.6"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "3b05a0f24d00e773",
+    "type": "split",
+    "children": [
+      {
+        "id": "bc4ea5655e960d31",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2af4ab1828a30302",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "4dd0fd5233bbff24",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "2e3a4512e2a35944",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "90061b9a89727bf8",
+    "type": "split",
+    "children": [
+      {
+        "id": "1b16189d1cfe63e1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f3c29a227a2799bc",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "red_team_prompt.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for red_team_prompt"
+            }
+          },
+          {
+            "id": "691ae2a44be4f2d2",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "red_team_prompt.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from red_team_prompt"
+            }
+          },
+          {
+            "id": "45110bb9257315dd",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "0e5fc920c0624a40",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "red_team_prompt.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of red_team_prompt"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "72492f8dbbc62766",
+  "lastOpenFiles": [
+    "Prompts/read_team_prompt.md",
+    "03-How/implementation_plan.md",
+    "03-How/Diagrams/Sequence/valuation_service_sequence_diagram.md",
+    "src/1-Presentation/trade-capture-ui/src/components/TradeForm.jsx",
+    "src/1-Presentation/trade-capture-ui/src/components",
+    "src/1-Presentation/trade-capture-ui/src/api.js",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/platform/node/classes/FormData.js",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/platform/node/classes/URLSearchParams.js",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/platform/browser/classes/URLSearchParams.js",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/platform/browser/classes/FormData.js",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/platform/browser/classes/Blob.js",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/platform/browser/index.js",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/platform/node/classes",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/env/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/helpers/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/adapters/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/lib/core/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/MIGRATION_GUIDE.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/axios/CHANGELOG.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/set-cookie-parser/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/react-router/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/react-router/LICENSE.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/react-router/CHANGELOG.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/form-data/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/form-data/CHANGELOG.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/proxy-from-env/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/react-router-dom/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/react-router-dom/LICENSE.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/follow-redirects/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/math-intrinsics/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/math-intrinsics/CHANGELOG.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/cookie/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/es-set-tostringtag/README.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/es-set-tostringtag/CHANGELOG.md",
+    "src/1-Presentation/trade-capture-ui/node_modules/function-bind/README.md",
+    "src/1-Presentation/trade-capture-ui/src/assets/react.svg",
+    "src/1-Presentation/trade-capture-ui/public/vite.svg",
+    "02-What/system-flow-animation.svg"
+  ]
+}
